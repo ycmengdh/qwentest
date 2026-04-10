@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>俄罗斯方块</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <div class="game-header">
+            <h1>🎮 俄罗斯方块</h1>
+        </div>
+        
+        <div class="game-wrapper">
+            <div class="game-board-container">
+                <canvas id="gameCanvas" width="300" height="600"></canvas>
+                <div id="startScreen" class="overlay">
+                    <h2>准备好了吗？</h2>
+                    <p>按空格键或点击开始按钮开始游戏</p>
+                    <button id="startBtn" class="game-btn">开始游戏</button>
+                </div>
+                <div id="gameOverScreen" class="overlay hidden">
+                    <h2>游戏结束!</h2>
+                    <p>最终得分: <span id="finalScore">0</span></p>
+                    <button id="restartBtn" class="game-btn">重新开始</button>
+                </div>
+                <div id="pauseScreen" class="overlay hidden">
+                    <h2>游戏暂停</h2>
+                    <p>按空格键继续</p>
+                </div>
+            </div>
+            
+            <div class="side-panel">
+                <div class="panel-section">
+                    <h3>得分</h3>
+                    <div id="score" class="score-display">0</div>
+                </div>
+                
+                <div class="panel-section">
+                    <h3>等级</h3>
+                    <div id="level" class="score-display">1</div>
+                </div>
+                
+                <div class="panel-section">
+                    <h3>消除行数</h3>
+                    <div id="lines" class="score-display">0</div>
+                </div>
+                
+                <div class="panel-section">
+                    <h3>下一个</h3>
+                    <canvas id="nextCanvas" width="120" height="120"></canvas>
+                </div>
+                
+                <div class="panel-section controls">
+                    <h3>操作说明</h3>
+                    <div class="control-item">
+                        <span class="key">←→</span>
+                        <span>左右移动</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">↑</span>
+                        <span>旋转</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">↓</span>
+                        <span>加速下落</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">空格</span>
+                        <span>直接掉落</span>
+                    </div>
+                    <div class="control-item">
+                        <span class="key">P</span>
+                        <span>暂停/继续</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
